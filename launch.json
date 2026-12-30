@@ -1,0 +1,24 @@
+{
+  "kind": "custom_token",
+  "token": {
+    "contract": "RoutrToken",
+    "name": "Routr Network",
+    "symbol": "ROUTR",
+    "decimals": 18,
+    "constructorArgs": [],
+    "totalSupply": "1000000000000000000000000000"
+  },
+  "contracts": [],
+  "pool": {
+    "pairedCurrency": "0xd34a99bc0f67ae1bbd63c660e6d0b0dd03e263b7",
+    "fee": 12500,
+    "tickSpacing": 60,
+    "initialPrice": "79228162514264337593543950336"
+  },
+  "economics": {
+    "poolBps": 8000,
+    "initialMarketCapWei": "11734000000000000000000",
+    "remainderTo": "0xbb85c1b7540d9e7b56f7a595fc1ff7dd07cb0823"
+  },
+  "notes": "RoutrToken (src/RoutrToken.sol) is the only contract in this launch: OpenZeppelin ERC20 v5 with a constructor that takes no arguments, sets the name Routr Network and the symbol ROUTR, and mints the whole supply of 1,000,000,000 ROUTR (18 decimals, 1000000000000000000000000000 minor units) once to msg.sender, which on this launch is the factory. It has no owner, no further mint, no burn function, no pause, no blocklist, no fee or burn on transfer, no upgrade path and no external calls, so the launch flows move exactly the amounts they state and no address needs an exemption; the token therefore takes none of $factory, $poolManager or $launchNumber. There are no application contracts and no initialization calls. The pool pairs ROUTR with IMD (0xd34a99bc0f67ae1bbd63c660e6d0b0dd03e263b7, 18 decimals) on Ethereum at the launch policy's 1.25% fee (12500) and tick spacing 60. pool.initialPrice is provenance only: the deployer derives the opening price from economics.initialMarketCapWei (11,734 IMD for the whole supply), the total supply and the token's address. Economics are the requester's, copied verbatim: 80% of the supply seeds the pool and the rest of the requester's share goes to economics.remainderTo."
+}
